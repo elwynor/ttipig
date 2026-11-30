@@ -76,6 +76,12 @@ struct module elwpig={             /*  module interface block              */
      dwnpig                        /*  finish-up (sys shutdown) routine    */
 };
 
+#ifdef __MSDOS__                        /* DOS INT is 16 bits: pad each one to */
+#define PIGPAD(n) CHAR n[2];            /* the 32-bit slot used in ELWPIG.DAT  */
+#else
+#define PIGPAD(n)
+#endif
+
 struct pigusr {                    /*  User Structure for PIG              */
      CHAR userid[30];              /*  User ID of current user             */ // 000-029
 #ifndef __BUILDV10MODULE
@@ -83,11 +89,17 @@ struct pigusr {                    /*  User Structure for PIG              */
 #endif
      //pack2
      INT  wining;                  /*  Amount of wins user has             */ // 032-035
+     PIGPAD(pad2)
      INT  wanpla;                  /*  User wants to play?                 */ // 036-039
+     PIGPAD(pad3)
      INT  playin;                  /*  User is Playing or not?             */ // 040-043
+     PIGPAD(pad4)
      INT  trnsco;                  /*  Score on your particular turn       */ // 044-047
+     PIGPAD(pad5)
      INT  totsco;                  /*  Total Score for entire round        */ // 048-051
+     PIGPAD(pad6)
      INT  dicdis;                  /*  Display the LARGE Dice or not       */ // 052-055
+     PIGPAD(pad7)
      CHAR spare[100-56];           /*  Spare space for upgrades            */ // 056-099
 } *pigusr,*pigptr,pigpla;
 
