@@ -1,12 +1,12 @@
 
-LEVEL4 {Elwynor Technologies: Pig}
+LEVEL4 {Tessier Technologies: Pig}
 
  This is the score that a person needs to get
  to win a game of Pig
  
 FINSCO {Score: 100} N 10 1000
 
-LEVEL6 {Elwynor Technologies: Pig}
+LEVEL6 {Tessier Technologies: Pig}
 
 GOTHER {[37m***
 [32m%s [37mjust arrived.
@@ -210,7 +210,7 @@ SCORED {[36mScore: [32m%d wins
 
 
 HELPSC {[0m[2J    [1;31mPIG
-(c) Elwynor Technologies
+(c) 2005-2026 Elwynor Technologies
 [35mThe object of the game is
 to be the first to collect %d points by rolling dice.
 

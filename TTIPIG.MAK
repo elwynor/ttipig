@@ -1,11 +1,11 @@
 ###############################################################################
-#####                 This makefile generates ELWPIG.DLL                  #####
+#####                 This makefile generates TTIPIG.DLL                  #####
 ###############################################################################
 !include $(WGDEV)\src\gcrules.mak
 
 !if $(OS) == DOS
 !    if $(MODEL) == LARGE
-!         error ELWPIG not supported in Large Model under DOS!
+!         error TTIPIG not supported in Large Model under DOS!
 !    endif
      DLLLIB = $(DLLLIB) $(COMPILER)\lib\mathh.lib
      PRODLL = $(PRODLL) $(DOSEXT)\bc5\lib\fpdmy
@@ -17,27 +17,33 @@ VIRDIR = .\GCVIRDAT
 
 DEFILE =
 
-VIRFILES = GCVIRDAT\elwpig.vir
+VIRFILES = GCVIRDAT\ttipig.vir
 
 DLLLIB =            \
      $(DLLLIB)      \
      wgserver.lib   \
      galgsbl.lib
 
+!if $(OS) == WG2
+DLLLIB = $(DLLLIB) $(BORLAND)\lib\mathh.lib ${DOSEXT}\bc4\lib\phapi.lib
+MATHDLL = $(DOSEXT)\bc4\lib\fpdmy
+DEFILE = $(WGLIBDIR)\mathdef.def
+!endif
+
 OBJFILES =          \
-     elwpig.obj     
+     ${TEMPDIR}\ttipig.obj     
 
 start:              \
      $(GCBUILD)     \
-     elwpig.dll
+     ttipig.dll
 
-elwpig.dll:         \
+ttipig.dll:         \
      $(OBJFILES)    \
      $(DLLLIB)      \
      $(DEFILE)      \
      $(VIRFILES)
      $(LINK) $(LIBCMD) @&&|
-$(PRODLL) $(OBJFILES)
+$(PRODLL) ${MATHDLL} $(OBJFILES)
 $(RUNDIR)\$&
 $(RUNDIR)\$&
 $(DLLLIB) $(LINKDLL)

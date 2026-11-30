@@ -7,7 +7,8 @@
        /_/      /___/   \____/  (_)   
                                       
                 version 1.02
-   Copyright (c) 2025 Elwynor Technologies
+        By: Tessier Technologies (TTI)
+   Copyright (c) 2005-2026 Elwynor Technologies
 </pre>
 
 ## WHAT IS PIG?
@@ -64,8 +65,7 @@
  
 ## LICENSE
 
- This project is licensed under the AGPL v3. Additional terms apply to 
- contributions and derivative projects. Please see the LICENSE file for 
+ This project is licensed under the AGPL v3. Please see the LICENSE file for 
  more details.
 
 ## CONTRIBUTING
@@ -73,25 +73,24 @@
  We welcome contributions from the community. By contributing, you agree to the
  terms outlined in the CONTRIBUTING file.
 
-## CREATING A FORK
-
- If you create an entirely new project based on this work, it must be licensed 
- under the AGPL v3, assign all right, title, and interest, including all 
- copyrights, in and to your fork to Rick Hadsall and Elwynor Technologies, and 
- you must include the additional terms from the LICENSE file in your project's 
- LICENSE file.
-
 ## COMPILATION
 
  This is a Worldgroup 3.2 / Major BBS v10 module. It's compiled using Borland
  C/C++ 5.0 for Worldgroup 3.2. If you have a working Worldgroup 3.2 development
- kit, a simple "make -f ELWPIG" should do it! For Major BBS v10, import this
- project folder in the isv/ subtree of Visual Studio 2022, right click the
+ kit, a simple "make -f TTIPIG" should do it! For Major BBS v10, import this
+ project folder in the isv/ subtree of Visual Studio 2026, right click the
  project name and choose build! When ready to build for "release", ensure you
  are building for release.
+
+ This module also supports cross-compilation to the DOS-based Worldgroup 2
+ platform using Borland C/C++ 4.52 for DOS. Use the mkv2p.bat file in the
+ dev kit to do this: mkv2p TTIPIG. The DOSDAT folder holds the DOS Btrieve
+ data files for that platform; NTDAT holds the NT and V10 ones.
 
 ## PACKING UP
 
  The DIST folder includes all of the items that should be packaged up in a 
- ELWPIG.ZIP. When unzipped in a Worldgroup 3.2 or Major BBS V10 installation 
+ TTIPIG.ZIP. When unzipped in a Worldgroup 3.2 or Major BBS V10 installation 
  folder, it "installs" the module.
+
+ The GALV3.DLL should not be included unless you're packaging for WG2 DOS.

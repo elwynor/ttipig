@@ -1,6 +1,6 @@
-; Filename: ELWPIG_LIB.DEF
-LIBRARY ELWPIG.DLL
+; Filename: TTIPIG_LIB.DEF
+LIBRARY TTIPIG.DLL
 ; *** Visual Studio 2022 EXPORT ALIASES ONLY ***
-; Pig! - Copyright (c) 2025 Elwynor Technologies
+; Pig! by Tessier Technologies - Copyright (c) 2026 Elwynor Technologies
 EXPORTS
-    init__elwpig=_init__elwpig	@1
+    init__ttipig=_init__ttipig	@1

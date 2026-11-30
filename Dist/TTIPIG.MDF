@@ -1,8 +1,10 @@
-; ELWPIG.MDF
+; TTIPIG.MDF
  
 Module Name: Pig
  
 Developer: Elwynor Technologies
+
+Original Developer: Tessier Technologies
  
 Requires:
 Replaces:
@@ -11,8 +13,8 @@ Install:
  
 Online user manual: 
  
-DLLs: ELWPIG
-MSGs: ELWPIG
+DLLs: TTIPIG
+MSGs: TTIPIG
  
 Btrieve page size:    1024
 Btrieve files:        1

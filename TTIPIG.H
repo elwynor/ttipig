@@ -1,4 +1,4 @@
-/*  Message-number definitions derived from "ELWPIG.MSG"  */
+/*  Message-number definitions derived from "TTIPIG.MSG"  */
 
 #define FINSCO      1
 #define GOTHER      3

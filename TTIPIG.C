@@ -1,13 +1,30 @@
-/***************************************************************************
- * ELWPIG.C - Pig v1.02                                                    *
- *                                                                         *
- * Originally by Yannick Tessier, Tessier Technologies.                    *
- * Copyright (c) 2005 Rick Hadsall. All Rights Reserved.                   *
- *                                                                         *
- ***************************************************************************/
+/*****************************************************************************
+ * TTIPIG.C - Pig v1.02                                                      *
+ *                                                                           *
+ * Originally by Yannick Tessier, Tessier Technologies.                      *
+ * WG3.2 port: Rick Hadsall 2005                                             *
+ * Major BBS V10 Port: Rick Hadsall 2025                                     *
+ * Rename back to "TTI" ISV tag: Rick Hadsall November 30, 2026              *
+ *                                                                           *
+ * Copyright (c) 2005-2026 Rick Hadsall                                      *
+ *                                                                           *
+ * This program is free software: you can redistribute it and/or modify      *
+ * it under the terms of the GNU Affero General Public License as published  *
+ * by the Free Software Foundation, either version 3 of the License, or      *
+ * (at your option) any later version.                                       *
+ *                                                                           *
+ * This program is distributed in the hope that it will be useful,           *
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of            *
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the              *
+ * GNU Affero General Public License for more details.                       *
+ *                                                                           *
+ * You should have received a copy of the GNU Affero General Public License  *
+ * along with this program. If not, see <https://www.gnu.org/licenses/>.     *
+ *                                                                           *
+ *****************************************************************************/
 #include "gcomm.h"
 #include "majorbbs.h"
-#include "elwpig.h"
+#include "ttipig.h"
  
 #define VERSION  "1.02"                 /*  Version number                 */
 
@@ -63,7 +80,7 @@ DFAFILE *pigdat;                        /*  PIG Database                        
 
 INT PIGSTT;                        /*  module state (number) for PIG       */
 
-struct module elwpig={             /*  module interface block              */
+struct module ttipig={             /*  module interface block              */
      "",                           /*  Main menu description               */
      NULL,                         /*  user logon supplemental routine     */
      piggam,                       /*  input routine if selected           */
@@ -77,7 +94,7 @@ struct module elwpig={             /*  module interface block              */
 };
 
 #ifdef __MSDOS__                        /* DOS INT is 16 bits: pad each one to */
-#define PIGPAD(n) CHAR n[2];            /* the 32-bit slot used in ELWPIG.DAT  */
+#define PIGPAD(n) CHAR n[2];            /* the 32-bit slot used in TTIPIG.DAT  */
 #else
 #define PIGPAD(n)
 #endif
@@ -119,15 +136,15 @@ static struct sysvab {             /*  System Variables for PIG            */
 
 
 void EXPORT
-init__elwpig(VOID)              /*  Initialization Routine (Board up)   */
+init__ttipig(VOID)              /*  Initialization Routine (Board up)   */
 {
-  pigmsg=opnmsg("ELWPIG.MCV");
+  pigmsg=opnmsg("TTIPIG.MCV");
   setmbk(pigmsg);
 
-  stzcpy(elwpig.descrp,gmdnam("ELWPIG.MDF"),MNMSIZ);
-  PIGSTT=register_module(&elwpig);
+  stzcpy(ttipig.descrp,gmdnam("TTIPIG.MDF"),MNMSIZ);
+  PIGSTT=register_module(&ttipig);
 
-  pigdat=dfaOpen("ELWPIG.DAT",sizeof(struct pigusr),NULL);
+  pigdat=dfaOpen("TTIPIG.DAT",sizeof(struct pigusr),NULL);
 
   pigmem();                /*  Initialize User Structure           */
   inivar();                /*  Initialize Variables                */
@@ -135,7 +152,7 @@ init__elwpig(VOID)              /*  Initialization Routine (Board up)   */
 
   rtkick(45, chksta);
   
-  shocst(spr("ELW Pig v%s",VERSION),"(C) Copyright 2025 Elwynor Technologies - www.elwynor.com");
+  shocst(spr("Pig v%s",VERSION),"(C) Copyright 2005-2026 Elwynor Technologies - www.elwynor.com");
 }
 
 INT
@@ -312,7 +329,7 @@ pigmem(VOID)
 */
 	pigusr = (struct pigusr*)alcblok((USHORT)nterms, sizeof(struct pigusr));
 	if (!pigusr) {
-		catastro("ELWPIG: NOT ENOUGH MEMORY");
+		catastro("TTIPIG: NOT ENOUGH MEMORY");
 	}
 	else {
 		for (usrnum = 0; usrnum < nterms; usrnum++)

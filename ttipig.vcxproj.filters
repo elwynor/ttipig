@@ -15,20 +15,20 @@
     </Filter>
   </ItemGroup>
   <ItemGroup>
-    <None Include="ELWPIG_EXP.DEF">
+    <None Include="TTIPIG_EXP.DEF">
       <Filter>Source Files</Filter>
     </None>
-    <None Include="ELWPIG_LIB.DEF">
+    <None Include="TTIPIG_LIB.DEF">
       <Filter>Source Files</Filter>
     </None>
   </ItemGroup>
   <ItemGroup>
-    <ClInclude Include="ELWPIG.H">
+    <ClInclude Include="TTIPIG.H">
       <Filter>Header Files</Filter>
     </ClInclude>
   </ItemGroup>
   <ItemGroup>
-    <ClCompile Include="ELWPIG.C">
+    <ClCompile Include="TTIPIG.C">
       <Filter>Source Files</Filter>
     </ClCompile>
   </ItemGroup>
